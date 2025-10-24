@@ -12,7 +12,7 @@ defmodule Common do
   end
 
   defp do_bench(name, inputs, parallel) do
-    title = "#{name}: parallel=#{parallel}"
+    title = "#{name} / parallel=#{parallel}"
     bars = String.duplicate("-", String.length(title))
     IO.puts(:stderr, "\n\n#{title}\n#{bars}")
 
