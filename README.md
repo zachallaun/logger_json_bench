@@ -2,6 +2,16 @@
 
 This monorepo contains a benchmark for the `LoggerJSON` library between the v5.1.4 and v7.0.4 releases.
 
+## Running the Benchmark
+
+To run the benchmark, check out this repository and run:
+
+```bash
+./bench
+```
+
+This will fetch dependencies, compile each project, and run the benchmark.
+
 ## Benchmark Setup
 
 This repository contains three projects:
@@ -37,16 +47,6 @@ config :logger_json, encoder: JSON
 config :logger, :default_handler,
   formatter: LoggerJSON.Formatters.Datadog.new(metadata: :all, hostname: :unset)
 ```
-
-## Running the benchmark
-
-To run the benchmark, check out this repository and run:
-
-```bash
-./bench
-```
-
-This will fetch dependencies, compile each project, and run the benchmark.
 
 ## Results
 
