@@ -1,0 +1,33 @@
+#!/bin/bash
+
+# Fetch and compile dependencies
+cd common
+mix deps.get && mix compile
+cd ../old
+mix deps.get && mix compile
+cd ../new
+mix deps.get && mix compile
+cd ..
+
+# Fetch benchmark inputs
+cd common
+small="$(mix run -e 'Common.Data.print_metadata(10)')"
+medium="$(mix run -e 'Common.Data.print_metadata(100)')"
+large="$(mix run -e 'Common.Data.print_metadata(1000)')"
+inputs="
+[
+  {~s(Small), ${small}},
+  {~s(Medium), ${medium}},
+  {~s(Large), ${large}}
+]
+"
+cd ..
+
+# Run benchmarks
+cd common
+mix run -e "Common.bench(~s(Default Logger), ${inputs})" 1>/dev/null
+cd ../old
+mix run -e "Common.bench(~s(LoggerJSON 5.1.4 / Jason), ${inputs})" 1>/dev/null
+cd ../new
+mix run -e "Common.bench(~s(LoggerJSON 7.0.4 / JSON), ${inputs})" 1>/dev/null
+cd ..
