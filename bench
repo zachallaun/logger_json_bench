@@ -23,18 +23,13 @@ inputs="
 cd ..
 
 # Run benchmarks
-cd common
-mix run -e "Common.bench(~s(Default Logger), ${inputs}, [1])" 1>/dev/null
-cd ../old
-mix run -e "Common.bench(~s(LoggerJSON 5.1.4 / Jason), ${inputs}, [1])" 1>/dev/null
-cd ../new
-mix run -e "Common.bench(~s(LoggerJSON 7.0.4 / JSON), ${inputs}, [1])" 1>/dev/null
-cd ..
+cd old
+echo "Gathering results for LoggerJSON 5.1.4 / Jason..."
+mix run -e "Common.bench(~s(LoggerJSON 5.1.4 / Jason), ${inputs}, 1, save: [path: ~s(../.results/old-1.benchee), tag: ~s(5.1.4)])" 1>/dev/null 2>/dev/null
+mix run -e "Common.bench(~s(LoggerJSON 5.1.4 / Jason), ${inputs}, System.schedulers_online(), save: [path: ~s(../.results/old-16.benchee), tag: ~s(5.1.4)])" 1>/dev/null 2>/dev/null
 
-cd common
-mix run -e "Common.bench(~s(Default Logger), ${inputs}, [System.schedulers_online()])" 1>/dev/null
-cd ../old
-mix run -e "Common.bench(~s(LoggerJSON 5.1.4 / Jason), ${inputs}, [System.schedulers_online()])" 1>/dev/null
 cd ../new
-mix run -e "Common.bench(~s(LoggerJSON 7.0.4 / JSON), ${inputs}, [System.schedulers_online()])" 1>/dev/null
+mix run -e "Common.bench(~s(LoggerJSON 7.0.4 / JSON), ${inputs}, 1, load: ~s(../.results/old-1.benchee))" 1>/dev/null
+mix run -e "Common.bench(~s(LoggerJSON 7.0.4 / JSON), ${inputs}, System.schedulers_online(), load: ~s(../.results/old-16.benchee))" 1>/dev/null
+
 cd ..
