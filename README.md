@@ -2,12 +2,17 @@
 
 This monorepo contains a benchmark for the `LoggerJSON` library between the v5.1.4 and v7.0.4 releases.
 
-It contains three Elixir projects:
+## Benchmark Setup
+
+This repository contains three projects:
 - `common`: Common utilities and setup for the benchmark.
 - `old`: Project configured for `LoggerJSON` v5.1.4 and `Jason`
 - `new`: Project configured for `LoggerJSON` v7.0.4 and `JSON`
 
-## Configuration
+Each of `old` and `new` depend on `common`, which defines the benchmark.
+They're both essentially shells, only differing in their `:logger_json` dependency and Logger configurations.
+
+At the top level, `bench` is a script that fetches a small, medium, and large input map from `common` and then runs the benchmark for `old` and `new` with the same inputs. The Benchee setup uses a custom formatter that writes to `:stderr` instead of `:stdout` – this lets us forward `1>/dev/null` while running the benchmark so that writing to the terminal is not a bottleneck.
 
 ### `old` - LoggerJSON v5.1.4 using Jason
 
